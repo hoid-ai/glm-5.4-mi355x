@@ -1,0 +1,44 @@
+GLM-5.4 inference engine for AMD Instinct MI355X
+
+The original engine, kernels and utilities are licensed under the Apache
+License, Version 2.0. See LICENSE. Third-party notices follow.
+
+The HIP implementation draws on tagged mailboxes and matrix operand layouts
+from ROCm/ATOM and the AMD monolithic kernel in vLLM. It uses its own device
+code, scheduling, memory layout and synchronization. The greedy output stage
+adapts the ArgmaxGather design for eight AMD GPUs. The model uses the
+rounding conventions of the GLM implementation in TokenSpeed. The reference
+implementations are credited here even where only the design was used.
+
+The top-k selector in engine/topk_ix.h adapts the shared-buffer and
+burst-write idea from RadiK (https://arxiv.org/abs/2501.14336).
+SuffixDecoding (https://arxiv.org/abs/2411.04975) motivated the prompt
+lookup in engine/server2/e2_lookup.py and engine/server2/multi_lookup.py.
+No code was copied from either project.
+
+vLLM (Apache-2.0)
+Copyright contributors to the vLLM project
+vllm/models/deepseek_v41/amd/mono/common/sync.py and common/mx.py
+vllm/models/deepseek_v41/amd/mono/stages/moe.py
+vllm/models/glm_loop/nvidia/specialized_decode/argmax_gather.py
+The AMD components acknowledge ROCm/ATOM at revision 97359d6 (MIT).
+
+ROCm/ATOM (MIT, licenses/ATOM.txt)
+Copyright (C) 2026, Advanced Micro Devices, Inc. All rights reserved.
+Copyright (c) 2026 ATOM Project Contributors
+atom/mono/device/sync.py and atom/mono/device/mx.py
+
+TokenSpeed (MIT, licenses/TokenSpeed.txt)
+Copyright (c) 2026 LightSeek Foundation
+tokenspeed_kernel_amd/ops/gfx950/monokernel/glm_loop/routed_up.py
+
+SGLang and Transformers (Apache-2.0) informed the model behavior.
+Copyright 2023-2024 SGLang Team
+Copyright 2018- The Hugging Face team. All rights reserved.
+The optional synthetic acceptance interface follows InferenceX conventions.
+No benchmark traces or prompts are included.
+
+The build image and ROCm runtime are separate dependencies. See the
+licenses directory for notices for AMD HIP, CLR and AITER. The model
+weights, tokenizer and chat template are obtained separately under the
+model publisher's terms. They are outside this distribution.

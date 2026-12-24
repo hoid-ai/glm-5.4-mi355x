@@ -1,0 +1,16 @@
+**
+!engine/
+!engine/**
+!LICENSE
+!NOTICE
+!licenses/
+!licenses/**
+!openai_front.py
+!check_isa.py
+!build.sh
+!settings.sh
+!run.sh
+**/*.so
+**/*.o
+**/__pycache__
+**/*.log
